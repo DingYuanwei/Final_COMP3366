@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HKU 期末22天深度复习总规划（COMP3314 · COMP3366 · PHYS3351）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+ * Tier 2 (Balanced) · Academic Personal Planning
+ * Hero: Answer-first asymmetric split (headline left, emphasis numeral 163h right)
+ * Section order: Exam Overview Table -> Strategy & 22-Day Timeline SVG -> Full-Bleed Codex 3-Chat Workflow Band -> 3-Course Deep-Dive Strip + Phase Allocation SVG -> Daily 8h Rhythm -> 22-Day Master Schedule Table -> Pull Quote -> Sources
+ * Fonts: Noto Serif SC + Newsreader (headline & callouts), Noto Sans SC + Plus Jakarta Sans (body), JetBrains Mono (data/ticks/table headers)
+ * Palette: Cool mineral paper (#F4F6F8), deep slate ink (#0F172A), course accents (Cobalt #1D4ED8 / Teal #0F766E / Indigo #6D28D9) with AAA >= 7:1 text variants
+ * Image radius: 0px (no raster photos; crisp editorial SVG charts)
+ * Emphasis moment: 163h hero numeral
+ * Signature element: 22-day stacked workload SVG timeline with exam markers
+ * Chart types: Stacked vertical bar timeline + Horizontal stacked phase breakdown
+ */
+
+:root {
+  --paper: #F4F6F8;
+  --band-bg: #0F172A;
+  --band-ink: #F8FAFC;
+  --band-mute: #CBD5E1;
+  --band-hair: #334155;
+  --ink: #0F172A;
+  --ink2: #1E293B;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #1D4ED8;       /* COMP3314 graphic */
+  --accent-text: #1E3A8A;  /* COMP3314 AAA text on #F4F6F8 (>8.5:1) */
+  --accent-2: #0F766E;     /* COMP3366 graphic */
+  --accent-2-text: #115E59;/* COMP3366 AAA text on #F4F6F8 (>7.1:1) */
+  --accent-3: #6D28D9;     /* PHYS3351 graphic */
+  --accent-3-text: #4C1D95;/* PHYS3351 AAA text on #F4F6F8 (>8.8:1) */
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans SC", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.72;
+  letter-spacing: 0;
+}
+
+.page {
+  width: 100%;
+  padding: 68px clamp(24px, 8vw, 112px) 92px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.sec {
+  margin-top: 96px;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+/* Typography */
+h1 {
+  margin: 0 0 20px;
+  font-family: "Noto Serif SC", "Newsreader", Georgia, serif;
+  font-size: clamp(2.4rem, 4.4vw, 3.85rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+h2 {
+  margin: 0 0 18px;
+  font-family: "Noto Serif SC", "Newsreader", Georgia, serif;
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h3 {
+  margin: 0 0 10px;
+  font-family: "Noto Serif SC", "Newsreader", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+p {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  color: var(--ink2);
+}
+
+.deck {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--ink2);
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Hero Split */
+.hero-left {
+  grid-column: 1 / 9;
+}
+
+.hero-right {
+  grid-column: 9 / 13;
+  border-left: 1px solid var(--hair);
+  padding-left: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.hero-numeral {
+  font-family: "Newsreader", "Noto Serif SC", Georgia, serif;
+  font-size: clamp(3.8rem, 6.2vw, 5.4rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.hero-numeral-unit {
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin-left: 6px;
+  color: var(--mute);
+}
+
+.hero-submetrics {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--ink2);
+}
+
+.hero-submetrics .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.mono {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.c-ml { color: var(--accent-text); font-weight: 600; }
+.c-qc { color: var(--accent-2-text); font-weight: 600; }
+.c-qm { color: var(--accent-3-text); font-weight: 600; }
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.dot-ml { background: var(--accent); }
+.dot-qc { background: var(--accent-2); }
+.dot-qm { background: var(--accent-3); }
+
+/* Open Tables (max 3) */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-top: 20px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9375rem;
+  color: var(--ink2);
+}
+
+thead th {
+  font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 12px 12px 12px 0;
+  vertical-align: bottom;
+}
+
+tbody td {
+  padding: 13px 14px 13px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  line-height: 1.58;
+}
+
+tbody tr.exam-row td {
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.num-cell {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* Figures & Inline SVG Charts */
+figure {
+  margin: 36px 0 0;
+  padding: 0;
+}
+
+.fig-title {
+  font-family: "Noto Serif SC", "Newsreader", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+figcaption {
+  margin-top: 10px;
+  font-size: 0.8125rem;
+  color: var(--mute);
+  line-height: 1.5;
+}
+
+svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Full-Bleed Band (max 1) */
+.full-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  background-color: var(--band-bg);
+  color: var(--band-ink);
+  padding: 68px clamp(24px, 8vw, 112px);
+}
+
+.full-bleed h2,
+.full-bleed h3 {
+  color: var(--band-ink);
+}
+
+.full-bleed p {
+  color: var(--band-mute);
+}
+
+.band-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--band-hair);
+}
+
+.band-col h3 {
+  margin-bottom: 10px;
+  font-size: 1.15rem;
+}
+
+.band-col p {
+  font-size: 0.9375rem;
+  margin-bottom: 12px;
+}
+
+.prompt-quote {
+  margin: 10px 0 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid #94A3B8;
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #E2E8F0;
+}
+
+/* Open 3-Column Course Strip */
+.course-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 28px;
+}
+
+.course-col {
+  border-top: 3px solid var(--ink);
+  padding-top: 18px;
+}
+
+.course-col.ml { border-top-color: var(--accent); }
+.course-col.qc { border-top-color: var(--accent-2); }
+.course-col.qm { border-top-color: var(--accent-3); }
+
+.course-meta {
+  font-family: "JetBrains Mono", "Noto Sans SC", monospace;
+  font-size: 0.8125rem;
+  color: var(--mute);
+  margin-bottom: 14px;
+}
+
+.clean-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.clean-list li {
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 9px;
+  font-size: 0.9375rem;
+  line-height: 1.58;
+  color: var(--ink2);
+}
+
+.clean-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--mute);
+}
+
+/* Asymmetric Split Section */
+.split-head {
+  grid-column: 1 / 5;
+}
+
+.split-body {
+  grid-column: 5 / 13;
+}
+
+/* Pull Quote */
+.pull-quote {
+  margin: 84px 0 0;
+  padding: 28px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hair);
+}
+
+.pull-quote blockquote {
+  margin: 0;
+  font-family: "Noto Serif SC", "Newsreader", Georgia, serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.48;
+  color: var(--ink);
+  max-width: 48ch;
+}
+
+.pull-quote cite {
+  display: block;
+  margin-top: 14px;
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--mute);
+}
+
+/* Sources */
+.sources-list {
+  margin: 16px 0 0;
+  padding-left: 22px;
+  color: var(--ink2);
+  font-size: 0.9375rem;
+}
+
+.sources-list li {
+  margin-bottom: 8px;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .hero-left,
+  .hero-right,
+  .split-head,
+  .split-body {
+    grid-column: 1 / 13;
+  }
+  .hero-right {
+    border-left: none;
+    border-top: 1px solid var(--hair);
+    padding-left: 0;
+    padding-top: 24px;
+    margin-top: 28px;
+  }
+  .band-cols,
+  .course-strip {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+  <!-- HERO: Answer-First Split -->
+  <header class="grid">
+    <div class="hero-left">
+      <h1>22天163小时三科并行方案：先破机器学习，同步锁死量子双科</h1>
+      <p class="deck measure">
+        从11月30日至12月21日，以每日上限8小时、考后半天恢复为硬约束，在首考前完整预留48小时用于结合三个 Codex 课件对话重温基础材料，并提前消化 PHYS3351 的五道大题框架，彻底避免12月19日考完 COMP3366 后仅剩一天半冲刺量子力学的崩盘风险。
+      </p>
+    </div>
+    <aside class="hero-right" aria-label="总复习时长分配">
+      <div class="hero-numeral">163<span class="hero-numeral-unit">小时</span></div>
+      <div class="hero-submetrics">
+        <div class="row">
+          <span><span class="dot dot-ml"></span>COMP3314（12月14日考）</span>
+          <span class="mono c-ml">60.0 h</span>
+        </div>
+        <div class="row">
+          <span><span class="dot dot-qc"></span>COMP3366（12月19日考）</span>
+          <span class="mono c-qc">51.5 h</span>
+        </div>
+        <div class="row">
+          <span><span class="dot dot-qm"></span>PHYS3351（12月21日考）</span>
+          <span class="mono c-qm">51.5 h</span>
+        </div>
+      </div>
+    </aside>
+  </header>
+
+  <!-- SECTION 1: Exam Overview Table (Table 1 of 3) -->
+  <section class="sec">
+    <h2>三场考试的硬约束与核心考点边界</h2>
+    <p class="measure">
+      三门课程的考试密度极不均匀：COMP3314 距今还有整整14天，而 COMP3366 与 PHYS3351 之间仅隔一个周日。更关键的是，COMP3366 明确允许携带 <strong>Cheat Sheet</strong> 且考试长达3小时，而 PHYS3351 已经给出了精确到题号的<strong>五道大题考纲</strong>——这意味着三门课的提分杠杆截然不同，必须差异化配置行动策略。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>科目</th>
+            <th>考试日期与地点</th>
+            <th>总投入</th>
+            <th>考试特点与规则</th>
+            <th>核心范围与必抓材料</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="c-ml">COMP3314</span><br>Introduction to Machine Learning</td>
+            <td class="num-cell">12月14日 (周一)<br>09:30–11:30<br>Loke Yew Hall</td>
+            <td class="num-cell c-ml">60.0 h</td>
+            <td>首场考试（2小时），重数学推导与手算，覆盖监督与无监督经典算法。</td>
+            <td>讲义与作业为主；重点吃透 TA Qiyuan Qiao 指定的 <em>Pattern Classification</em>（Duda-Hart-Stork）10道高信号习题（层次聚类、超平面距离、SVM与支持向量、特征映射、PCA、决策树、XOR线性可分性、平方误差Hessian、Softmax损失）。</td>
+          </tr>
+          <tr>
+            <td><span class="c-qc">COMP3366</span><br>Quantum Algorithms &amp; Computer Architecture</td>
+            <td class="num-cell">12月19日 (周六)<br>09:30–12:30<br>Rm 217 Main Bldg.</td>
+            <td class="num-cell c-qc">51.5 h</td>
+            <td>3小时长考，占总评50%，<strong>允许带 Cheat Sheet</strong>；题目完全覆盖于讲义与 Tutorial。</td>
+            <td>13讲四大模块：Topic 1 量子计算基础（态、门、测量、普适性、Oracle）；Topic 2 量子算法（QFT、QPE、Shor、HHL、Grover）；Topic 3 物理实现与纠错（NMR/超导、重复码、Shor码、Steane码、容错阈值）；Topic 4 NISQ与优越性（QAOA、VQE、量子ML、玻色采样）。含讲义末尾 Review Questions 及4次作业。</td>
+          </tr>
+          <tr>
+            <td><span class="c-qm">PHYS3351</span><br>Quantum Mechanics</td>
+            <td class="num-cell">12月21日 (周一)<br>14:30–16:30<br>Rm 103 Main Bldg.</td>
+            <td class="num-cell c-qm">51.5 h</td>
+            <td>2小时闭卷推导，考前仅距上一场48小时；已公布<strong>5道大题精确考纲</strong>。</td>
+            <td>Griffiths <em>Introduction to Quantum Mechanics</em>（第3版）第1–4章及第7.1节。五题定点：1. 量子测量（Ch.3）；2. 电磁背景下的量子相位与干涉（Ch.4）；3. 三维波函数径向/角向与轨道角动量（Ch.4）；4. 复合自旋与角动量耦合演化（Ch.4）；5. 定态微扰论及近似可靠性判断（Ch.7.1）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Strategy & 22-Day Stacked Workload SVG -->
+  <section class="sec">
+    <h2>为什么必须从第一天就并行推进量子力学</h2>
+    <p class="measure">
+      如果按“考完一门再复习下一门”的线性习惯安排，12月19日中午考完 COMP3366 后，距离 PHYS3351 开考只剩48小时——扣除休息与考前减压，实际可用复习时间仅有15小时，根本不足以消化 Griffiths 第3、4章和7.1节的五道硬核计算题。
+    </p>
+    <p class="measure">
+      本方案采用<strong>前紧后稳的三科并行结构</strong>：在12月19日之前，就为 PHYS3351 累计投入 <strong>36.5小时</strong>（占该科总时长的71%），把第1–4章及第7.1节的推导全部打通；最后15小时只做限时模拟与易错点修补。同时，刻意将 PHYS3351 第3章（希尔伯特空间、厄米算符、投影测量）与 COMP3366 Topic 1（量子态、门、测量）安排在同一周重温，利用两门课在狄拉克符号与泡利矩阵上的高度重合，实现一份数学底子两门课同时得分。
+    </p>
+
+    <figure>
+      <div class="fig-title">前14天三科并行铺底，彻底化解量子力学考前仅剩1.5天的压缩风险</div>
+      <svg class="chart" viewBox="0 0 720 420" role="img" aria-label="11月30日至12月21日每日三科复习时长堆叠柱状图">
+        <!-- Gridlines (Y: 0 to 8h; y=340 is 0h, y=60 is 8h => 35px per hour) -->
+        <line x1="58" y1="340" x2="700" y2="340" stroke="#0F172A" stroke-width="1.2"/>
+        <line x1="58" y1="270" x2="700" y2="270" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="58" y1="200" x2="700" y2="200" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="58" y1="130" x2="700" y2="130" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="58" y1="60"  x2="700" y2="60"  stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- Y-axis labels -->
+        <g font-family="JetBrains Mono, monospace" font-size="13" fill="#475569" text-anchor="end">
+          <text x="48" y="344">0h</text>
+          <text x="48" y="274">2h</text>
+          <text x="48" y="204">4h</text>
+          <text x="48" y="134">6h</text>
+          <text x="48" y="64">8h</text>
+        </g>
+
+        <!-- Legend top -->
+        <g font-family="Noto Sans SC, sans-serif" font-size="13" fill="#1E293B">
+          <rect x="58" y="16" width="12" height="12" fill="#1D4ED8"/>
+          <text x="76" y="27">COMP3314（60.0h）</text>
+          <rect x="228" y="16" width="12" height="12" fill="#0F766E"/>
+          <text x="246" y="27">COMP3366（51.5h）</text>
+          <rect x="398" y="16" width="12" height="12" fill="#6D28D9"/>
+          <text x="416" y="27">PHYS3351（51.5h）</text>
+        </g>
+
+        <!-- 22 Bars: x starts at 64, step 28.8, bar width 19 -->
+        <!-- Phase 1: Nov 30 - Dec 5 (days 0..5): ML 3.5 (122.5), QC 2.5 (87.5), QM 2.0 (70) -->
+        <!-- Day 0: 11/30 -->
+        <rect x="64" y="217.5" width="19" height="122.5" fill="#1D4ED8"/>
+        <rect x="64" y="130"   width="19" height="87.5"  fill="#0F766E"/>
+        <rect x="64" y="60"    width="19" height="70"    fill="#6D28D9"/>
+        <!-- Day 1: 12/1 -->
+        <rect x="92.8" y="217.5" width="19" height="122.5" fill="#1D4ED8"/>
+        <rect x="92.8" y="130"   width="19" height="87.5"  fill="#0F766E"/>
+        <rect x="92.8" y="60"    width="19" height="70"    fill="#6D28D9"/>
+        <!-- Day 2: 12/2 -->
+        <rect x="121.6" y="217.5" width="19" height="122.5" fill="#1D4ED8"/>
+        <rect x="121.6" y="130"   width="19" height="87.5"  fill="#0F766E"/>
+        <rect x="121.6" y="60"    width="19" height="70"    fill="#6D28D9"/>
+        <!-- Day 3: 12/3 -->
+        <rect x="150.4" y="217.5" width="19" height="122.5" fill="#1D4ED8"/>
+        <rect x="150.4" y="130"   width="19" height="87.5"  fill="#0F766E"/>
+        <rect x="150.4" y="60"    width="19" height="70"    fill="#6D28D9"/>
+        <!-- Day 4: 12/4 -->
+        <rect x="179.2" y="217.5" width="19" height="122.5" fill="#1D4ED8"/>
+        <rect x="179.2" y="130"   width="19" height="87.5"  fill="#0F766E"/>
+        <rect x="179.2" y="60"    width="19" height="70"    fill="#6D28D9"/>
+        <!-- Day 5: 12/5 -->
+        <rect x="208" y="217.5" width="19" height="122.5" fill="#1D4ED8"/>
+        <rect x="208" y="130"   width="19" height="87.5"  fill="#0F766E"/>
+        <rect x="208" y="60"    width="19" height="70"    fill="#6D28D9"/>
+
+        <!-- Phase 2: Dec 6 - Dec 10 (days 6..10): ML 4.0 (140), QC 1.5 (52.5), QM 2.5 (87.5) -->
+        <!-- Day 6: 12/6 -->
+        <rect x="236.8" y="200"   width="19" height="140"  fill="#1D4ED8"/>
+        <rect x="236.8" y="147.5" width="19" height="52.5" fill="#0F766E"/>
+        <rect x="236.8" y="60"    width="19" height="87.5" fill="#6D28D9"/>
+        <!-- Day 7: 12/7 -->
+        <rect x="265.6" y="200"   width="19" height="140"  fill="#1D4ED8"/>
+        <rect x="265.6" y="147.5" width="19" height="52.5" fill="#0F766E"/>
+        <rect x="265.6" y="60"    width="19" height="87.5" fill="#6D28D9"/>
+        <!-- Day 8: 12/8 -->
+        <rect x="294.4" y="200"   width="19" height="140"  fill="#1D4ED8"/>
+        <rect x="294.4" y="147.5" width="19" height="52.5" fill="#0F766E"/>
+        <rect x="294.4" y="60"    width="19" height="87.5" fill="#6D28D9"/>
+        <!-- Day 9: 12/9 -->
+        <rect x="323.2" y="200"   width="19" height="140"  fill="#1D4ED8"/>
+        <rect x="323.2" y="147.5" width="19" height="52.5" fill="#0F766E"/>
+        <rect x="323.2" y="60"    width="19" height="87.5" fill="#6D28D9"/>
+        <!-- Day 10: 12/10 -->
+        <rect x="352" y="200"   width="19" height="140"  fill="#1D4ED8"/>
+        <rect x="352" y="147.5" width="19" height="52.5" fill="#0F766E"/>
+        <rect x="352" y="60"    width="19" height="87.5" fill="#6D28D9"/>
+
+        <!-- Phase 3: Dec 11 - Dec 13 (days 11..13) -->
+        <!-- Day 11: 12/11: ML 6.0 (210), QC 1.0 (35), QM 1.0 (35) -->
+        <rect x="380.8" y="130" width="19" height="210" fill="#1D4ED8"/>
+        <rect x="380.8" y="95"  width="19" height="35"  fill="#0F766E"/>
+        <rect x="380.8" y="60"  width="19" height="35"  fill="#6D28D9"/>
+        <!-- Day 12: 12/12: ML 6.0 (210), QC 1.0 (35), QM 1.0 (35) -->
+        <rect x="409.6" y="130" width="19" height="210" fill="#1D4ED8"/>
+        <rect x="409.6" y="95"  width="19" height="35"  fill="#0F766E"/>
+        <rect x="409.6" y="60"  width="19" height="35"  fill="#6D28D9"/>
+        <!-- Day 13: 12/13: ML 7.0 (245), QC 0.5 (17.5), QM 0.5 (17.5) -->
+        <rect x="438.4" y="95"   width="19" height="245"  fill="#1D4ED8"/>
+        <rect x="438.4" y="77.5" width="19" height="17.5" fill="#0F766E"/>
+        <rect x="438.4" y="60"   width="19" height="17.5" fill="#6D28D9"/>
+
+        <!-- Phase 4: Dec 14 - Dec 18 (days 14..18) -->
+        <!-- Day 14: 12/14 (ML EXAM): QC 2.5 (87.5), QM 1.5 (52.5) = 4.0h -->
+        <rect x="467.2" y="252.5" width="19" height="87.5" fill="#0F766E"/>
+        <rect x="467.2" y="200"   width="19" height="52.5" fill="#6D28D9"/>
+        <!-- Day 15: 12/15: QC 5.5 (192.5), QM 2.5 (87.5) -->
+        <rect x="496" y="147.5" width="19" height="192.5" fill="#0F766E"/>
+        <rect x="496" y="60"    width="19" height="87.5"  fill="#6D28D9"/>
+        <!-- Day 16: 12/16: QC 5.5 (192.5), QM 2.5 (87.5) -->
+        <rect x="524.8" y="147.5" width="19" height="192.5" fill="#0F766E"/>
+        <rect x="524.8" y="60"    width="19" height="87.5"  fill="#6D28D9"/>
+        <!-- Day 17: 12/17: QC 6.0 (210), QM 2.0 (70) -->
+        <rect x="553.6" y="130" width="19" height="210" fill="#0F766E"/>
+        <rect x="553.6" y="60"  width="19" height="70"  fill="#6D28D9"/>
+        <!-- Day 18: 12/18: QC 7.0 (245), QM 1.0 (35) -->
+        <rect x="582.4" y="95" width="19" height="245" fill="#0F766E"/>
+        <rect x="582.4" y="60" width="19" height="35"  fill="#6D28D9"/>
+
+        <!-- Phase 5: Dec 19 - Dec 21 (days 19..21) -->
+        <!-- Day 19: 12/19 (QC EXAM): QM 4.5 (157.5) -->
+        <rect x="611.2" y="182.5" width="19" height="157.5" fill="#6D28D9"/>
+        <!-- Day 20: 12/20: QM 8.0 (280) -->
+        <rect x="640" y="60" width="19" height="280" fill="#6D28D9"/>
+        <!-- Day 21: 12/21 (QM EXAM): QM 2.5 (87.5) -->
+        <rect x="668.8" y="252.5" width="19" height="87.5" fill="#6D28D9"/>
+
+        <!-- Exam callout markers (above bars, zero overlap) -->
+        <g font-family="Noto Sans SC, sans-serif" font-size="13" font-weight="600" text-anchor="middle">
+          <line x1="476.7" y1="194" x2="476.7" y2="165" stroke="#1E3A8A" stroke-width="1.2"/>
+          <text x="476.7" y="156" fill="#1E3A8A">考3314</text>
+
+          <line x1="620.7" y1="176" x2="620.7" y2="147" stroke="#115E59" stroke-width="1.2"/>
+          <text x="620.7" y="138" fill="#115E59">考3366</text>
+
+          <line x1="678.3" y1="246" x2="678.3" y2="217" stroke="#4C1D95" stroke-width="1.2"/>
+          <text x="678.3" y="208" fill="#4C1D95">考3351</text>
+        </g>
+
+        <!-- X-axis date labels (selected key dates to keep >= 12px and uncrowded) -->
+        <g font-family="JetBrains Mono, monospace" font-size="12.5" fill="#475569" text-anchor="middle">
+          <text x="73.5"  y="364">11/30</text>
+          <text x="159.9" y="364">12/03</text>
+          <text x="246.3" y="364">12/06</text>
+          <text x="332.7" y="364">12/09</text>
+          <text x="419.1" y="364">12/12</text>
+          <text x="476.7" y="364" fill="#1E3A8A" font-weight="600">12/14</text>
+          <text x="563.1" y="364">12/17</text>
+          <text x="620.7" y="364" fill="#115E59" font-weight="600">12/19</text>
+          <text x="678.3" y="364" fill="#4C1D95" font-weight="600">12/21</text>
+        </g>
+
+        <!-- Phase brackets at bottom -->
+        <g font-family="Noto Sans SC, sans-serif" font-size="12.5" fill="#475569" text-anchor="middle">
+          <line x1="64" y1="382" x2="227" y2="382" stroke="#94A3B8" stroke-width="1.2"/>
+          <text x="145.5" y="402">阶段一：重温材料 (48h)</text>
+
+          <line x1="237" y1="382" x2="371" y2="382" stroke="#94A3B8" stroke-width="1.2"/>
+          <text x="304" y="402">阶段二：刷题深挖 (40h)</text>
+
+          <line x1="381" y1="382" x2="457" y2="382" stroke="#94A3B8" stroke-width="1.2"/>
+          <text x="419" y="402">阶段三 (24h)</text>
+
+          <line x1="467" y1="382" x2="601" y2="382" stroke="#94A3B8" stroke-width="1.2"/>
+          <text x="534" y="402">阶段四：3366主攻 (36h)</text>
+
+          <line x1="611" y1="382" x2="688" y2="382" stroke="#94A3B8" stroke-width="1.2"/>
+          <text x="649.5" y="402">阶段五 (15h)</text>
+        </g>
+      </svg>
+      <figcaption>单位：小时/天（每日上限8.0小时；12月14日与19日为考后恢复半天复习，12月21日为考前轻度过一遍）。</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 3: Full-Bleed Band — Codex 3-Chat Workflow -->
+  <section class="sec full-bleed">
+    <h2>三大 Codex 专属对话的高效协同工作流</h2>
+    <p class="measure">
+      你计划为三门课分别建立包含全部 Lecture Slides 的 Codex 对话，这是极佳的“高上下文导师”用法。切忌只让它总结讲义（被动阅读留存率低），而应按阶段切换三种角色：<strong>先做结构地图，再当苏格拉底式批改官，最后变身限时出题与 Cheat Sheet 压缩引擎</strong>。
+    </p>
+
+    <div class="band-cols">
+      <div class="band-col">
+        <h3>步骤 1 · 重温期（11/30–12/05）：知识地图与直觉还原</h3>
+        <p>把全套讲义喂进对应对话后，不要逐页盲读。先让 Codex 用中文直觉类比 + 逐步数学推导，把每讲压缩成“核心定义、关键定理、必考推导、与前后讲衔接”四栏速览，再用20分钟对照原 PDF 标出陌生页码。</p>
+        <div class="prompt-quote">
+          “基于本对话中所有讲义，为 Lecture X 生成一份复习导图：先用物理/几何直觉解释核心思想，再列出所有需要闭卷手推的公式与推导起点，最后挑出3个最容易在概念题中混淆的陷阱。”
+        </div>
+      </div>
+
+      <div class="band-col">
+        <h3>步骤 2 · 刷题期（12/06–12/17）：手算核对与漏洞诊断</h3>
+        <p>做 Duda-Hart-Stork 习题、COMP3366 讲义末尾 Review Questions 或 Griffiths 例题时，先在草稿纸上独立写完过程，再把你的中间步骤发给 Codex，要求它对照本课讲义的符号约定逐行检查，杜绝“看懂答案以为自己会做”。</p>
+        <div class="prompt-quote">
+          “以下是我手算 [题目] 的完整步骤。请严格按照本课讲义中的符号约定检查每一步：指出第一个出错的等式，不要直接给最终答案，先给我一个提示让我自己修正。”
+        </div>
+      </div>
+
+      <div class="band-col">
+        <h3>步骤 3 · 冲刺期（考前3天）：变式出题与 Cheat Sheet 提纯</h3>
+        <p>考前让 Codex 根据高频考点生成带分值与时间限制的模拟卷；针对 COMP3366，直接让它从13份讲义中抽取所有门矩阵、算法电路步骤与纠错码稳定子表，按版面密度生成可直接排版打印的 Cheat Sheet 草稿。</p>
+        <div class="prompt-quote">
+          “请严格限定在已上传讲义范围内，出一套2小时闭卷模拟卷（含计算与推导），难度对标期末；等我提交解答后再逐题按步骤给分并列出我的高频扣分点。”
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Course-by-Course Deep-Dive + Phase Allocation SVG -->
+  <section class="sec">
+    <h2>分科复习策略、必刷题清单与提分抓手</h2>
+    <p class="measure">
+      三门课的知识结构与评分抓手完全不同：COMP3314 靠经典算法手算与损失函数求导拿稳基础分；COMP3366 靠电路追踪、纠错码计算与高质量 Cheat Sheet 赢下3小时长考；PHYS3351 则直接围绕老师公布的五道大题反向击穿。
+    </p>
+
+    <div class="course-strip">
+      <!-- COMP3314 -->
+      <div class="course-col ml">
+        <h3>COMP3314 · 机器学习导论</h3>
+        <div class="course-meta">60.0h · 12月14日首考 · 10道指定习题核心</div>
+        <p>以讲义 + 平时作业 + TA 指定的 Duda-Hart-Stork <em>Pattern Classification</em> 10道习题为主轴，重点练手算与梯度/Hessian推导，不要在纯代码调参上浪费时间。</p>
+        <ul class="clean-list">
+          <li><strong>层次聚类与单/全连接</strong>：Ch.10 Prob 35（p.678）、Prob 32(a)(b)（p.678），手画树状图与距离矩阵更新。</li>
+          <li><strong>超平面与 SVM</strong>：Ch.5 Prob 3(a)(b)（p.316）、Prob 29(a)-(c)（p.321）、Prob 28（p.320–321，先读 Example 2），吃透间隔推导、支持向量与核/特征映射。</li>
+          <li><strong>PCA 降维</strong>：Ch.10 Prob 42(a)(d)（p.679–680，按提示直接用协方差矩阵特征向量方程）。</li>
+          <li><strong>决策树与线性可分</strong>：Ch.8 Prob 8(a)（p.506，熵/信息增益/Gini手算）；Ch.5 Prob 10(a)（p.317，XOR与线性不可分）。</li>
+          <li><strong>损失函数与优化</strong>：Ch.5 Prob 13(a)（p.318，平方误差与 Hessian）；Ch.6 Prob 21(a)(b)（p.391，Softmax + 平方误差/交叉熵求导）。</li>
+        </ul>
+      </div>
+
+      <!-- COMP3366 -->
+      <div class="course-col qc">
+        <h3>COMP3366 · 量子算法与架构</h3>
+        <div class="course-meta">51.5h · 12月19日考 · 3小时 · 允许 Cheat Sheet</div>
+        <p>主讲老师明确指出考试内容100%涵盖于13讲与 Tutorial，重点是<strong>读懂并手算量子电路输出、分析算法复杂度、计算纠错码码距与错误症状</strong>。</p>
+        <ul class="clean-list">
+          <li><strong>Topic 1（Lec 1–3）</strong>：态归一化、酉门判断（如 |0⟩⟨1| 为何不是门）、混合态与叠加态区别、普适门集、Oracle 模型与复杂度。</li>
+          <li><strong>Topic 2（Lec 4–6）</strong>：QFT、QPE、Shor（Lec 4）、HHL（Lec 5）、Grover（Lec 6）；掌握核心子程序（Hadamard 变换、拒绝采样、反计算 uncomputation）。</li>
+          <li><strong>Topic 3（Lec 7–9）</strong>：硬件平台判据（NMR vs 超导）；QEC 思想、错误类型与综合征检测；重复码、Shor 码、Steane 码码距；容错与阈值定理。</li>
+          <li><strong>Topic 4（Lec 10–13）</strong>：VQE、QAOA 与量子化学；量子特征映射与自编码器；玻色采样（Permanent 复杂度 #P-complete）、IQP 与混沌电路的噪声脆弱性。</li>
+          <li><strong>Cheat Sheet 策略</strong>：12月16日定初稿、17日带入模拟卷实战检验、18日微调终稿——正面放电路模板/门矩阵/算法流程，背面放 QEC 码表/硬件对比/NISQ要点。</li>
+        </ul>
+      </div>
+
+      <!-- PHYS3351 -->
+      <div class="course-col qm">
+        <h3>PHYS3351 · 量子力学</h3>
+        <div class="course-meta">51.5h · 12月21日收官 · 5道大题精准定点</div>
+        <p>紧扣老师公布的 <strong>Final Examination Scope</strong> 与 Griffiths（第3版）Ch.1–4、7.1。前1–2章只用4小时快速复盘公设与波函数直觉，90%火力集中在五道大题对应章节。</p>
+        <ul class="clean-list">
+          <li><strong>题1 · 量子测量（Ch.3）</strong>：已知系统态求各本征值测量概率、期望值与不确定度，并精确写出测量后波函数塌缩及后续时间演化。</li>
+          <li><strong>题2 · 量子相位与干涉（Ch.4）</strong>：电磁场背景下的相对相位如何影响可观测干涉条纹（重点复盘最小耦合、规范变换、Aharonov-Bohm 效应或磁场拉莫尔进动相位）。</li>
+          <li><strong>题3 · 三维运动（Ch.4）</strong>：拆解波函数径向部分 <i>R</i><sub><i>nl</i></sub>(<i>r</i>) 与角向球谐函数 <i>Y</i><sub><i>l</i></sub><sup><i>m</i></sup>(&theta;, &phi;)，关联位置概率分布与轨道角动量 <i>L</i><sup>2</sup>, <i>L</i><sub><i>z</i></sub> 测量结果。</li>
+          <li><strong>题4 · 自旋与角动量耦合（Ch.4）</strong>：构建双自旋复合态（单态/三重态与 Clebsch-Gordan 系数），在给定哈密顿量下追踪时间演化并预测自旋测量概率。</li>
+          <li><strong>题5 · 定态微扰论（Ch.7.1）</strong>：一阶能量修正 <i>E</i><sub><i>n</i></sub><sup>(1)</sup>、一阶态修正 &psi;<sub><i>n</i></sub><sup>(1)</sup> 与二阶能量修正 <i>E</i><sub><i>n</i></sub><sup>(2)</sup> 计算，以及用 |<i>H</i>&prime;<sub><i>mn</i></sub> / (<i>E</i><sub><i>n</i></sub><sup>(0)</sup> &minus; <i>E</i><sub><i>m</i></sub><sup>(0)</sup>)| &ll; 1 判断近似可靠性。</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SVG Chart 2: Horizontal Stacked Phase Allocation -->
+    <figure>
+      <div class="fig-title">163小时总投入中，三科均突破51小时且预留48小时完整重温材料</div>
+      <svg class="chart" viewBox="0 0 720 350" role="img" aria-label="五个复习阶段各科目时长分配水平堆叠图">
+        <!-- Left label width: 170px, bar area x=180..620 (440px = 50h => 8.8px per hour) -->
+        <!-- Vertical gridlines -->
+        <line x1="180" y1="54" x2="180" y2="296" stroke="#0F172A" stroke-width="1.2"/>
+        <line x1="268" y1="54" x2="268" y2="296" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="356" y1="54" x2="356" y2="296" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="444" y1="54" x2="444" y2="296" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="532" y1="54" x2="532" y2="296" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="620" y1="54" x2="620" y2="296" stroke="#CBD5E1" stroke-width="1"/>
+
+        <!-- Legend -->
+        <g font-family="Noto Sans SC, sans-serif" font-size="13" fill="#1E293B">
+          <rect x="180" y="16" width="12" height="12" fill="#1D4ED8"/>
+          <text x="198" y="27">COMP3314</text>
+          <rect x="296" y="16" width="12" height="12" fill="#0F766E"/>
+          <text x="314" y="27">COMP3366</text>
+          <rect x="412" y="16" width="12" height="12" fill="#6D28D9"/>
+          <text x="430" y="27">PHYS3351</text>
+        </g>
+
+        <!-- Row 1: Phase 1 (48h): ML 21 (184.8), QC 15 (132), QM 12 (105.6) => total 422.4 -->
+        <text x="168" y="88" font-family="Noto Sans SC, sans-serif" font-size="13.5" fill="#0F172A" text-anchor="end">阶段一 · 重温材料</text>
+        <text x="168" y="105" font-family="JetBrains Mono, monospace" font-size="12" fill="#475569" text-anchor="end">11/30–12/05 (6天)</text>
+        <rect x="180"   y="72" width="184.8" height="30" fill="#1D4ED8"/>
+        <rect x="364.8" y="72" width="132"   height="30" fill="#0F766E"/>
+        <rect x="496.8" y="72" width="105.6" height="30" fill="#6D28D9"/>
+        <text x="612" y="92" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A">48.0h</text>
+
+        <!-- Row 2: Phase 2 (40h): ML 20 (176), QC 7.5 (66), QM 12.5 (110) => total 352 -->
+        <text x="168" y="138" font-family="Noto Sans SC, sans-serif" font-size="13.5" fill="#0F172A" text-anchor="end">阶段二 · 深度刷题</text>
+        <text x="168" y="155" font-family="JetBrains Mono, monospace" font-size="12" fill="#475569" text-anchor="end">12/06–12/10 (5天)</text>
+        <rect x="180" y="122" width="176" height="30" fill="#1D4ED8"/>
+        <rect x="356" y="122" width="66"  height="30" fill="#0F766E"/>
+        <rect x="422" y="122" width="110" height="30" fill="#6D28D9"/>
+        <text x="542" y="142" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A">40.0h</text>
+
+        <!-- Row 3: Phase 3 (24h): ML 19 (167.2), QC 2.5 (22), QM 2.5 (22) => total 211.2 -->
+        <text x="168" y="188" font-family="Noto Sans SC, sans-serif" font-size="13.5" fill="#0F172A" text-anchor="end">阶段三 · 3314冲刺</text>
+        <text x="168" y="205" font-family="JetBrains Mono, monospace" font-size="12" fill="#475569" text-anchor="end">12/11–12/13 (3天)</text>
+        <rect x="180"   y="172" width="167.2" height="30" fill="#1D4ED8"/>
+        <rect x="347.2" y="172" width="22"    height="30" fill="#0F766E"/>
+        <rect x="369.2" y="172" width="22"    height="30" fill="#6D28D9"/>
+        <text x="401" y="192" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A">24.0h</text>
+
+        <!-- Row 4: Phase 4 (36h): QC 26.5 (233.2), QM 9.5 (83.6) => total 316.8 -->
+        <text x="168" y="238" font-family="Noto Sans SC, sans-serif" font-size="13.5" fill="#0F172A" text-anchor="end">阶段四 · 3366主攻</text>
+        <text x="168" y="255" font-family="JetBrains Mono, monospace" font-size="12" fill="#475569" text-anchor="end">12/14–12/18 (5天)</text>
+        <rect x="180"   y="222" width="233.2" height="30" fill="#0F766E"/>
+        <rect x="413.2" y="222" width="83.6"  height="30" fill="#6D28D9"/>
+        <text x="506" y="242" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A">36.0h</text>
+
+        <!-- Row 5: Phase 5 (15h): QM 15 (132) -->
+        <text x="168" y="284" font-family="Noto Sans SC, sans-serif" font-size="13.5" fill="#0F172A" text-anchor="end">阶段五 · 3351收官</text>
+        <text x="168" y="301" font-family="JetBrains Mono, monospace" font-size="12" fill="#475569" text-anchor="end">12/19–12/21 (3天)</text>
+        <rect x="180" y="268" width="132" height="30" fill="#6D28D9"/>
+        <text x="322" y="288" font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="600" fill="#0F172A">15.0h</text>
+
+        <!-- X-axis ticks -->
+        <g font-family="JetBrains Mono, monospace" font-size="12.5" fill="#475569" text-anchor="middle">
+          <text x="180" y="324">0h</text>
+          <text x="268" y="324">10h</text>
+          <text x="356" y="324">20h</text>
+          <text x="444" y="324">30h</text>
+          <text x="532" y="324">40h</text>
+          <text x="620" y="324">50h</text>
+        </g>
+      </svg>
+      <figcaption>统计口径：11月30日–12月21日全周期累计163.0小时（阶段一48h + 阶段二40h + 阶段三24h + 阶段四36h + 阶段五15h）。</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 5: Daily 8-Hour Standard Rhythm (Asymmetric Split + Table 2 of 3) -->
+  <section class="sec grid">
+    <div class="split-head">
+      <h2>每日8小时黄金作息与防疲劳节奏</h2>
+      <p>
+        连续三周每天保持8小时有效输出，靠的不是意志力硬撑，而是把高耗能的数学推导放在上午，把中度耗能的习题与电路追踪放在下午，把低耗能的错题复盘、公式默写与 Cheat Sheet 整理放在晚上。
+      </p>
+      <p>
+        每个时段采用 <strong>50分钟专注 + 10分钟彻底离屏休息</strong>；每晚21:00后强制停工，确保7.5小时以上睡眠以巩固长期记忆。
+      </p>
+    </div>
+
+    <div class="split-body">
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>每日时段</th>
+              <th>有效时长</th>
+              <th>大脑状态与适配任务</th>
+              <th>Codex 协同动作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num-cell">09:00–12:20</td>
+              <td class="num-cell">3.0 h</td>
+              <td><strong>黄金峰值（3个50min块）</strong>：安排当日最硬核的数学推导、新章节重温或限时模拟卷（贴合 09:30 开考生物钟）。</td>
+              <td>生成讲义框架图；独立手推后提交步骤查错。</td>
+            </tr>
+            <tr>
+              <td class="num-cell">14:00–17:20</td>
+              <td class="num-cell">3.0 h</td>
+              <td><strong>次高峰（3个50min块）</strong>：安排第二科目的习题演练、量子电路追踪、Duda-Hart-Stork 习题或 Griffiths 例题精做。</td>
+              <td>逐题核对计算过程，追问边界条件与变式。</td>
+            </tr>
+            <tr>
+              <td class="num-cell">19:00–21:10</td>
+              <td class="num-cell">2.0 h</td>
+              <td><strong>巩固整理（2个50min块）</strong>：安排第三科目保鲜、错题本归档、COMP3366 Cheat Sheet 排版、闭眼主动回忆公式。</td>
+              <td>让 Codex 出5道快问快答概念判断题检验留存。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: 22-Day Master Schedule Table (Table 3 of 3) -->
+  <section class="sec">
+    <h2>11月30日至12月21日 逐日行动时间表</h2>
+    <p class="measure">
+      下表精确到每一天的时长切分与三段具体任务。你可以将每日上午、下午、晚上的任务直接当作打卡清单执行；若某天进度超前，优先把多出的时间补给当天对应的薄弱推导，不打乱三科并行节奏。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>日期</th>
+            <th>时长配比</th>
+            <th>上午（09:00–12:20）</th>
+            <th>下午（14:00–17:20）</th>
+            <th>晚上（19:00–21:10）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Phase 1 -->
+          <tr>
+            <td class="num-cell">11/30<br>周一</td>
+            <td class="num-cell"><span class="c-ml">ML 3.5h</span><br><span class="c-qc">QC 2.5h</span><br><span class="c-qm">QM 2.0h</span></td>
+            <td><strong>[阶段一 · 建库重温]</strong> 搭建3个 Codex 讲义对话；<strong>COMP3314 (3.0h)</strong>：重温前1/3讲义（监督学习基础、线性回归、感知机、过拟合与交叉验证），产出框架图。</td>
+            <td><strong>COMP3314 (0.5h)</strong>：整理公式卡；<strong>COMP3366 (2.5h)</strong>：重温 Lec 0–2（态、酉门、测量、单/多比特电路与线性代数基础），做讲义末尾 Review Questions。</td>
+            <td><strong>PHYS3351 (2.0h)</strong>：快速重温 Griffiths Ch.1–2 核心结论（波函数归一化、定态薛定谔方程、无限深势阱与谐振子算符法）。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/01<br>周二</td>
+            <td class="num-cell"><span class="c-ml">ML 3.5h</span><br><span class="c-qc">QC 2.5h</span><br><span class="c-qm">QM 2.0h</span></td>
+            <td><strong>COMP3314 (3.0h)</strong>：重温逻辑回归、Softmax、交叉熵 vs 平方误差损失、梯度与 Hessian 推导，配合 Codex 梳理解析形式。</td>
+            <td><strong>COMP3314 (0.5h)</strong>：复盘相关作业题；<strong>COMP3366 (2.5h)</strong>：重温 Lec 3（普适门集、复杂度与 Oracle 模型）+ Lec 4 上半（QFT 与 QPE 原理）。</td>
+            <td><strong>PHYS3351 (2.0h)</strong>：精读 Griffiths Ch.3（希尔伯特空间、厄米算符、广义统计诠释、不确定关系）——刻意与白天的 COMP3366 测量公设对照记忆。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/02<br>周三</td>
+            <td class="num-cell"><span class="c-ml">ML 3.5h</span><br><span class="c-qc">QC 2.5h</span><br><span class="c-qm">QM 2.0h</span></td>
+            <td><strong>COMP3314 (3.0h)</strong>：重温 SVM 间隔最大化、拉格朗日对偶、KKT 条件、支持向量与核技巧/特征映射。</td>
+            <td><strong>COMP3314 (0.5h)</strong>：画出 SVM 推导逻辑链；<strong>COMP3366 (2.5h)</strong>：重温 Lec 4 下半（Shor 算法周期查找）与 Lec 5（HHL 线性方程组算法与拒绝采样）。</td>
+            <td><strong>PHYS3351 (2.0h)</strong>：吃透 <strong>题1（Ch.3 量子测量）</strong>，手推测量后塌缩态与随时间演化 <i>e</i><sup>&minus;<i>iHt</i>/&hbar;</sup>，让 Codex 核对2道典型例题。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/03<br>周四</td>
+            <td class="num-cell"><span class="c-ml">ML 3.5h</span><br><span class="c-qc">QC 2.5h</span><br><span class="c-qm">QM 2.0h</span></td>
+            <td><strong>COMP3314 (3.0h)</strong>：重温决策树（熵、信息增益、Gini）、KNN、朴素贝叶斯/贝叶斯估计与集成/模型评估指标。</td>
+            <td><strong>COMP3314 (0.5h)</strong>：整理分类模型对比表；<strong>COMP3366 (2.5h)</strong>：重温 Lec 6（Grover 振幅放大与几何解释、最优迭代次数、uncomputation）及作业1–2回顾。</td>
+            <td><strong>PHYS3351 (2.0h)</strong>：重温 Griffiths Ch.4 前半（球坐标分离变量、径向方程与球谐函数 <i>Y</i><sub><i>l</i></sub><sup><i>m</i></sup>、氢原子能级与轨道角动量 <i>L</i><sup>2</sup>, <i>L</i><sub><i>z</i></sub>）。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/04<br>周五</td>
+            <td class="num-cell"><span class="c-ml">ML 3.5h</span><br><span class="c-qc">QC 2.5h</span><br><span class="c-qm">QM 2.0h</span></td>
+            <td><strong>COMP3314 (3.0h)</strong>：重温无监督学习（K-means、层次聚类 single/complete-link、PCA 协方差矩阵特征值推导）与神经网络/反向传播。</td>
+            <td><strong>COMP3314 (0.5h)</strong>：补全全部讲义漏洞清单；<strong>COMP3366 (2.5h)</strong>：重温 Lec 7（物理实现判据、NMR 与超导比特对比）+ Lec 8（量子纠错基础、位翻转/相位翻转重复码）。</td>
+            <td><strong>PHYS3351 (2.0h)</strong>：重温 Griffiths Ch.4 自旋部分（泡利矩阵、旋量、自旋1/2本征态与磁场中的拉莫尔进动）。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/05<br>周六</td>
+            <td class="num-cell"><span class="c-ml">ML 3.5h</span><br><span class="c-qc">QC 2.5h</span><br><span class="c-qm">QM 2.0h</span></td>
+            <td><strong>COMP3314 (3.0h)</strong>：全课程知识大串联——闭卷手写所有模型目标函数、损失与更新规则，核对 Codex 总结的全讲义索引。</td>
+            <td><strong>COMP3314 (0.5h)</strong>：标出最弱3个模块；<strong>COMP3366 (2.5h)</strong>：重温 Lec 9（Shor 9比特码、Steane 码、错误传播与容错阈值定理），完成 Topic 1–3 重温闭环。</td>
+            <td><strong>PHYS3351 (2.0h)</strong>：重温 Griffiths Ch.4 角动量耦合（Clebsch-Gordan 表用法、单态/三重态）与 Ch.7.1 非简并定态微扰论公式框架。</td>
+          </tr>
+
+          <!-- Phase 2 -->
+          <tr>
+            <td class="num-cell">12/06<br>周日</td>
+            <td class="num-cell"><span class="c-ml">ML 4.0h</span><br><span class="c-qm">QM 2.5h</span><br><span class="c-qc">QC 1.5h</span></td>
+            <td><strong>[阶段二 · 刷题深挖]</strong> <strong>COMP3314 (3.0h)</strong>：精做 Duda-Hart-Stork 习题 1–3（Ch.10 Prob 35 层次聚类、Prob 32(a)(b) 单/全连接、Ch.5 Prob 3(a)(b) 超平面距离）。</td>
+            <td><strong>COMP3314 (1.0h)</strong>：Codex 批改并整理聚类/超平面易错点；<strong>PHYS3351 (2.0h)</strong>：攻克 <strong>题2（Ch.4 电磁背景下的量子相位与干涉）</strong>，手推相对相位与干涉项。</td>
+            <td><strong>PHYS3351 (0.5h)</strong>：总结题2常见考法；<strong>COMP3366 (1.5h)</strong>：重温 Lec 10–11（NISQ 时代、QAOA 与 VQE 变分电路框架）。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/07<br>周一</td>
+            <td class="num-cell"><span class="c-ml">ML 4.0h</span><br><span class="c-qm">QM 2.5h</span><br><span class="c-qc">QC 1.5h</span></td>
+            <td><strong>COMP3314 (3.0h)</strong>：精做 Duda-Hart-Stork 习题 4–5（Ch.5 Prob 29(a)-(c) SVM 与支持向量；先读 Example 2 再做 Prob 28 SVM 特征映射）。</td>
+            <td><strong>COMP3314 (1.0h)</strong>：独立重推软间隔/硬间隔对偶问题；<strong>PHYS3351 (2.0h)</strong>：攻克 <strong>题3（Ch.4 三维波函数径向与角向）</strong>，练 <i>R</i><sub><i>nl</i></sub><i>Y</i><sub><i>l</i></sub><sup><i>m</i></sup> 归一化与 <i>L</i><sup>2</sup>, <i>L</i><sub><i>z</i></sub> 测量概率。</td>
+            <td><strong>PHYS3351 (0.5h)</strong>：整理球谐函数常用性质；<strong>COMP3366 (1.5h)</strong>：重温 Lec 12（量子化学、量子深度学习、特征映射分类器、量子自编码器）。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/08<br>周二</td>
+            <td class="num-cell"><span class="c-ml">ML 4.0h</span><br><span class="c-qm">QM 2.5h</span><br><span class="c-qc">QC 1.5h</span></td>
+            <td><strong>COMP3314 (3.0h)</strong>：精做 Duda-Hart-Stork 习题 6–7（Ch.10 Prob 42(a)(d) PCA 特征向量方程；Ch.8 Prob 8(a) 决策树分裂手算）。</td>
+            <td><strong>COMP3314 (1.0h)</strong>：复盘 PCA 与决策树讲义例题；<strong>PHYS3351 (2.0h)</strong>：攻克 <strong>题4（Ch.4 复合自旋态与时间演化）</strong>，做双自旋测量概率与耦合哈密顿量演化题。</td>
+            <td><strong>PHYS3351 (0.5h)</strong>：背熟单态/三重态展开；<strong>COMP3366 (1.5h)</strong>：重温 Lec 13（量子优越性、玻色采样 Permanent、IQP 与混沌电路）及全部 Review Questions 清单。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/09<br>周三</td>
+            <td class="num-cell"><span class="c-ml">ML 4.0h</span><br><span class="c-qm">QM 2.5h</span><br><span class="c-qc">QC 1.5h</span></td>
+            <td><strong>COMP3314 (3.0h)</strong>：精做 Duda-Hart-Stork 习题 8–10（Ch.5 Prob 10(a) XOR 线性可分；Prob 13(a) 平方误差 Hessian；Ch.6 Prob 21(a)(b) Softmax 双损失）。</td>
+            <td><strong>COMP3314 (1.0h)</strong>：复盘10道指定习题完整错题集；<strong>PHYS3351 (2.0h)</strong>：攻克 <strong>题5（Ch.7.1 微扰论）</strong>，练 <i>E</i><sub><i>n</i></sub><sup>(1)</sup>, &psi;<sub><i>n</i></sub><sup>(1)</sup>, <i>E</i><sub><i>n</i></sub><sup>(2)</sup> 计算与近似有效性判据。</td>
+            <td><strong>PHYS3351 (0.5h)</strong>：汇总五道大题各自核心公式；<strong>COMP3366 (1.5h)</strong>：二刷 Assignment 1 &amp; In-class Assignment，标出计算卡壳点。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/10<br>周四</td>
+            <td class="num-cell"><span class="c-ml">ML 4.0h</span><br><span class="c-qm">QM 2.5h</span><br><span class="c-qc">QC 1.5h</span></td>
+            <td><strong>COMP3314 (3.0h)</strong>：二刷本学期所有 COMP3314 Assignments 与 Tutorial 推导题，重点核对与10道指定题相近的题型。</td>
+            <td><strong>COMP3314 (1.0h)</strong>：让 Codex 针对错题出同源变式题；<strong>PHYS3351 (2.0h)</strong>：做 Griffiths Ch.3–4 与 7.1 综合练习，确保5题对应的讲义例题全部独立过关。</td>
+            <td><strong>PHYS3351 (0.5h)</strong>：建立量子力学“5题错题本”；<strong>COMP3366 (1.5h)</strong>：二刷 Assignment 2（算法电路与复杂度推导）。</td>
+          </tr>
+
+          <!-- Phase 3 -->
+          <tr>
+            <td class="num-cell">12/11<br>周五</td>
+            <td class="num-cell"><span class="c-ml">ML 6.0h</span><br><span class="c-qm">QM 1.0h</span><br><span class="c-qc">QC 1.0h</span></td>
+            <td><strong>[阶段三 · 3314冲刺]</strong> <strong>COMP3314 (3.0h)</strong>：按正式考场时间（09:30–11:30）完成 Codex 生成的2小时全真闭卷模拟卷 #1 + 30分钟自评。</td>
+            <td><strong>COMP3314 (3.0h)</strong>：逐题精析模拟卷 #1 失分点，回看对应讲义并重做错题，专项补强最弱的两个算法模块。</td>
+            <td><strong>PHYS3351 (1.0h)</strong>：快刷1道 Ch.3/4 测量与自旋小题保手感；<strong>COMP3366 (1.0h)</strong>：列好 Cheat Sheet 分区目录，收集需入表的核心公式。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/12<br>周六</td>
+            <td class="num-cell"><span class="c-ml">ML 6.0h</span><br><span class="c-qm">QM 1.0h</span><br><span class="c-qc">QC 1.0h</span></td>
+            <td><strong>COMP3314 (3.0h)</strong>：09:30–11:30 闭卷模拟卷 #2（侧重 SVM、PCA、Softmax、聚类、决策树综合大题）+ 30分钟批改。</td>
+            <td><strong>COMP3314 (3.0h)</strong>：二刷 Duda-Hart-Stork 10道指定题中曾卡壳的题目，确保每题都能在10–12分钟内干净写完。</td>
+            <td><strong>PHYS3351 (1.0h)</strong>：快刷1道微扰论 <i>E</i><sup>(1)</sup>, <i>E</i><sup>(2)</sup> 计算题；<strong>COMP3366 (1.0h)</strong>：整理 Topic 1–2 的 Review Questions 答案要点。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/13<br>周日</td>
+            <td class="num-cell"><span class="c-ml">ML 7.0h</span><br><span class="c-qm">QM 0.5h</span><br><span class="c-qc">QC 0.5h</span></td>
+            <td><strong>COMP3314 (3.0h)</strong>：全课程闭卷公式默写 + 概念辨析快问快答（由 Codex 出20道判断/简答题检验细节）。</td>
+            <td><strong>COMP3314 (3.0h)</strong>：复盘错题本与高频推导模板（梯度、Hessian、核函数、熵、协方差特征值），不碰偏难怪题。</td>
+            <td><strong>COMP3314 (1.0h)</strong>：轻度过一遍总览清单、备齐文具；<strong>PHYS3351 (0.5h)</strong> + <strong>COMP3366 (0.5h)</strong>：各快速浏览1页核心笔记保鲜，21:30前休息。</td>
+          </tr>
+
+          <!-- Phase 4 -->
+          <tr class="exam-row">
+            <td class="num-cell">12/14<br>周一</td>
+            <td class="num-cell"><strong>考 3314</strong><br><span class="c-qc">QC 2.5h</span><br><span class="c-qm">QM 1.5h</span></td>
+            <td><strong>【考试】COMP3314</strong>（09:30–11:30，Loke Yew Hall）。考完彻底放松吃午饭、午休至14:30，不复盘刚考完的题目。</td>
+            <td><strong>[阶段四 · 3366主攻]</strong> <strong>COMP3366 (2.5h)</strong>：14:30–17:20，二刷 Assignment 3（QEC 与量子算法）及 Origin Quantum Tutorial 核心电路概念。</td>
+            <td><strong>PHYS3351 (1.5h)</strong>：精练 <strong>题1（量子测量）</strong> 与 <strong>题2（电磁相位干涉）</strong> 的两道完整大题，对照讲义检查严谨性。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/15<br>周二</td>
+            <td class="num-cell"><span class="c-qc">QC 5.5h</span><br><span class="c-qm">QM 2.5h</span></td>
+            <td><strong>COMP3366 (3.0h)</strong>：专题深攻 Topic 1 &amp; 2——手推 QFT、QPE、Shor、HHL、Grover 电路演化与复杂度，闭卷默写关键子程序。</td>
+            <td><strong>COMP3366 (2.5h)</strong>：专题深攻 Topic 3（QEC 综合征测量、重复码/Shor/Steane 码距计算、容错错误传播）；<strong>PHYS3351 (0.5h)</strong>：预热题3公式。</td>
+            <td><strong>PHYS3351 (2.0h)</strong>：精练 <strong>题3（三维径向/角向波函数与轨道角动量）</strong> 2道综合推导题，核对积分与归一化细节。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/16<br>周三</td>
+            <td class="num-cell"><span class="c-qc">QC 5.5h</span><br><span class="c-qm">QM 2.5h</span></td>
+            <td><strong>COMP3366 (3.0h)</strong>：专题深攻 Topic 4（VQE、QAOA、量子特征映射、自编码器、玻色采样与 IQP/混沌电路噪声问题），逐一过完13讲全部 Review Questions。</td>
+            <td><strong>COMP3366 (2.5h)</strong>：动手制作 <strong>Cheat Sheet 初稿</strong>（结合 Codex 提取的门矩阵、算法流程图、QEC 码表与概念对比）；<strong>PHYS3351 (0.5h)</strong>：复盘自旋矩阵。</td>
+            <td><strong>PHYS3351 (2.0h)</strong>：精练 <strong>题4（复合自旋态与时间演化）</strong> 2道大题，重点练耦合/非耦合表象切换与测量概率随时间变化。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/17<br>周四</td>
+            <td class="num-cell"><span class="c-qc">QC 6.0h</span><br><span class="c-qm">QM 2.0h</span></td>
+            <td><strong>COMP3366 (3.0h)</strong>：09:30–12:30 带着 Cheat Sheet 初稿进行<strong>3小时全真限时模拟卷 #1</strong>（贴合真实3小时体能与查表节奏）。</td>
+            <td><strong>COMP3366 (3.0h)</strong>：批改模拟卷 #1，找出“查不到/查得慢/算错”的所有知识点，迭代升级 <strong>Cheat Sheet 第2版</strong> 并补刷薄弱题型。</td>
+            <td><strong>PHYS3351 (2.0h)</strong>：精练 <strong>题5（定态微扰论 Ch.7.1）</strong> 2道完整大题，特别训练“判断近似何时可靠”的定量表述。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/18<br>周五</td>
+            <td class="num-cell"><span class="c-qc">QC 7.0h</span><br><span class="c-qm">QM 1.0h</span></td>
+            <td><strong>COMP3366 (3.0h)</strong>：09:30–12:30 带 Cheat Sheet 第2版完成模拟卷 #2（或高频大题限时组合），检验查表速度与书写规范。</td>
+            <td><strong>COMP3366 (3.0h)</strong>：定稿并打印最终版 <strong>Cheat Sheet</strong>；通览全部4次作业与13讲错题清单，补齐概念辨析细节。</td>
+            <td><strong>COMP3366 (1.0h)</strong>：最后浏览一遍 Cheat Sheet 版面位置以便考场秒查；<strong>PHYS3351 (1.0h)</strong>：轻度回顾5题公式清单，早睡备战3小时长考。</td>
+          </tr>
+
+          <!-- Phase 5 -->
+          <tr class="exam-row">
+            <td class="num-cell">12/19<br>周六</td>
+            <td class="num-cell"><strong>考 3366</strong><br><span class="c-qm">QM 4.5h</span></td>
+            <td><strong>【考试】COMP3366</strong>（09:30–12:30，Rm 217 Main Bldg.，带好 Cheat Sheet）。考完吃午饭、充分午休至15:00。</td>
+            <td><strong>[阶段五 · 3351收官]</strong> <strong>PHYS3351 (2.5h)</strong>：15:00–17:40，进入全火力状态——完整过一遍 <strong>题1、题2、题3</strong> 的所有讲义例题、作业题与错题本。</td>
+            <td><strong>PHYS3351 (2.0h)</strong>：19:00–21:10，完整过一遍 <strong>题4（复合自旋）</strong> 与 <strong>题5（微扰论）</strong> 的核心推导与作业题，为周日全真模拟热身。</td>
+          </tr>
+          <tr>
+            <td class="num-cell">12/20<br>周日</td>
+            <td class="num-cell"><span class="c-qm">QM 8.0h</span></td>
+            <td><strong>PHYS3351 (3.0h)</strong>：闭卷完成 Codex 严格按5题考纲生成的<strong>2小时全真模拟卷 #1</strong> + 1小时逐行批改与计算误差排查。</td>
+            <td><strong>PHYS3351 (3.0h)</strong>：按真实开考时间（14:30–16:30）完成<strong>2小时全真模拟卷 #2</strong> + 1小时复盘，彻底扫清5大题中任何犹豫步骤。</td>
+            <td><strong>PHYS3351 (2.0h)</strong>：闭卷手写“5题终极自检表”（测量公设、电磁相位公式、球谐与径向积分技巧、CG系数/单态三重态、一二阶微扰与可靠性条件）。</td>
+          </tr>
+          <tr class="exam-row">
+            <td class="num-cell">12/21<br>周一</td>
+            <td class="num-cell"><span class="c-qm">QM 2.5h</span><br><strong>考 3351</strong></td>
+            <td><strong>PHYS3351 (2.5h)</strong>：09:00–11:30 轻度复盘错题本与5题自检表，做2道小算例热身（不学新题）；11:30后吃午饭并小憩养神。</td>
+            <td><strong>【考试】PHYS3351</strong>（14:30–16:30，Rm 103 Main Bldg.）。14:00前抵达考场，收官大捷！</td>
+            <td>全部期末考试顺利结束，彻底放松庆祝。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <div class="pull-quote">
+    <blockquote>
+      “决定期末上限的不是考前熬夜的长度，而是每一门课是否都经历过‘重温框架 → 独立手算 → 限时模拟’的三轮闭环。”
+    </blockquote>
+    <cite>执行铁律：每天最多8小时、绝不压缩睡眠；先手算再问 Codex，把每一次报错都转化成考场上的确定得分。</cite>
+  </div>
+
+  <!-- SOURCES -->
+  <section class="sec">
+    <h2>参考来源</h2>
+    <ol class="sources-list">
+      <li>考试时间表、PHYS3351 期末五题考纲（Griffiths 3rd ed. Ch.1–4 &amp; 7.1）、COMP3366 Lecture 0 &amp; Lecture 13 讲义及 COMP3314 习题推荐清单（均来自本次上传的课程资料）。</li>
+      <li><a href="https://ai.hku.hk/index.php/programmes/course-offered?infile=2026%2Fcomp3366.html" target="_blank" rel="noopener noreferrer">HKU Department of AI and Data Science — COMP3366 Course Description</a></li>
+      <li><a href="https://cs.hku.hk/index.php/programmes/course-offered?infile=2024/comp3314.html" target="_blank" rel="noopener noreferrer">HKU School of Computing and Data Science — COMP3314 Course Description</a></li>
+      <li><a href="https://www.physics.hku.hk/undergraduate_studies/cl2026-27/" target="_blank" rel="noopener noreferrer">HKU Department of Physics — PHYS3351 Course Listing (2026–27)</a></li>
+    </ol>
+  </section>
+
+</main>
+</body>
+</html>
